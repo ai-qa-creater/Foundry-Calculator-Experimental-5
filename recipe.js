@@ -273,7 +273,7 @@ function getRecipeGraph(data) {
     }
     for (var itemName in items) {
         var item = items[itemName]
-        if (item.recipes.length == 0) {
+        if (item.recipes.length == 0 || data.external_resources?.includes(itemName)) {
             var r = new ResourceRecipe(item)
             recipes[r.name] = r
         }

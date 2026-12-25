@@ -36,7 +36,7 @@ function resetSearch(dropdown) {
 function searchTargets() {
     let ev = d3.event
     let search = this
-    let search_text = search.value.toLowerCase().replace(/[^a-z0-9]+/g, "")
+    let search_text = search.value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")
     let dropdown = d3.select(search.parentNode)
 
     if (!search_text) {
@@ -73,7 +73,7 @@ function searchTargets() {
             currentHrHasContent = false
         } else {
             // Match the name shown in the game as well as the internal ID.
-            let title = ((item.displayName || "") + " " + item.name).toLowerCase().replace(/[^a-z0-9]+/g, "")
+            let title = (item.searchNames + " " + item.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")
             if (title.indexOf(search_text) === -1) {
                 this.style.display = "none"
             } else {

@@ -48,7 +48,7 @@ var spriteSheetSize
 var initDone = false
 
 // Fallback GitHub repository URL (used when not deployed on GitHub Pages)
-var FALLBACK_GITHUB_REPO = "erkle64/Foundry-Calculator"
+var FALLBACK_GITHUB_REPO = "ai-qa-creater/Foundry-Calculator-Experimental-5"
 
 // Updates the GitHub footer link to point to the correct repository
 function updateGitHubFooterLink() {
@@ -158,6 +158,8 @@ function loadData(modName, settings) {
         settings = {}
     }
     loadDataRunner(modName, function(data) {
+        document.getElementById("active-version").textContent = MODIFICATIONS[modName].name
+        document.getElementById("yield-note").hidden = modName !== "0.6.0.29665"
         getSprites(data)
         var graph = getRecipeGraph(data)
         modules = getModules(data)
@@ -190,6 +192,13 @@ function loadData(modName, settings) {
 
         var items = graph[0]
         var recipes = graph[1]
+        for (const [id, item] of Object.entries(items)) {
+            const names = data.items[id].localized_name
+            item.searchNames = Object.values(names).join(" ")
+            if (names.ru && navigator.language.startsWith("ru")) {
+                item.displayName = names.ru
+            }
+        }
 
         belts = getBelts(data)
         fuel = getFuel(data, items)["chemical"]

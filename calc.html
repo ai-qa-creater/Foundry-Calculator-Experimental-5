@@ -3,19 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Foundry Calculator</title>
+    <title>FOUNDRY Calculator · Experimental Update 5</title>
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="calc-v3.css">
     <link rel="stylesheet" type="text/css" href="dropdown.css">
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0NZKR87L1G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-0NZKR87L1G');
-</script>
     <script src="third_party/d3.min.js"></script>
     <script src="third_party/dagre.min.js"></script>
     <script type="module">
@@ -82,9 +73,8 @@ limitations under the License.-->
 
     <td class="changecell">
     <div class="changebox">
-    Recent changes:<br>
-    2026 - December 13 - Data for 0.6.0.26518, with fluids, blast furnace and new recipes<br>
-    2026 - February 4 - Changed some sprite locs and recipe selection
+    <strong id="active-version"></strong>
+    <div id="yield-note" hidden>Greenhouses show net production. Random drops use expected yields.</div>
     </div>
     </td>
     </tr>

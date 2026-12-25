@@ -172,11 +172,12 @@ BuildTarget.prototype = {
         var item = solver.items[this.itemName]
         var rate = zero
         // XXX: Hmmm...
-        var recipe = item.recipes[this.recipeIndex]
-        if (!recipe.category && this.changedFactory) {
-            this.rateChanged()
-        }
+        var recipe = item.recipes[this.recipeIndex] || item.recipes[0]
         var baseRate = spec.recipeRate(recipe)
+        this.factories.disabled = !baseRate
+        if (!baseRate && this.changedFactory) {
+            this.setRate(this.rate.value || "1")
+        }
         if (baseRate) {
             baseRate = baseRate.mul(recipe.gives(item, spec))
         }

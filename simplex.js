@@ -149,7 +149,9 @@ function simplex(A) {
         if (!min.less(zero)) {
             return
         }
-        pivotCol(A, minCol)
+        if (pivotCol(A, minCol) === null) {
+            throw new Error("No feasible production chain for the selected recipes.")
+        }
     }
 }
 

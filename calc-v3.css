@@ -74,9 +74,10 @@ img.icon {
 }
 .changebox {
     margin-left: 3em;
-    padding: 1em;
-    border: 2px solid var(--bright);
-    font-family: monospace;
+    padding: .7em 1em;
+    border-left: 3px solid var(--accent);
+    line-height: 1.6;
+    font-size: 14px;
 }
 /* tooltips */
 div.tooltip {

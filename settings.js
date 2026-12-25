@@ -23,6 +23,7 @@ function Modification(name, filename, legacy, sheetSize) {
 
 // Newest first: this is the order of the "recipe set" list.
 var MODIFICATIONS = {
+    "0.6.0.29665": new Modification("Experimental Update 5 · 0.6.0.29665", "vanilla-0.6.0.29665.json", false, [1024, 1600]),
     "0.6.0.26518": new Modification("Vanilla 0.6.0.26518", "vanilla-0.6.0.26518.json", false, [1024, 1024]),
     "0.6.0.22572": new Modification("Vanilla 0.6.0.22572", "vanilla-0.6.0.22572.json", false, [1024, 1024]),
     "0.6.0.21116": new Modification("Vanilla 0.6.0.21116", "vanilla-0.6.0.21116.json", false, [1024, 1024]),
@@ -32,7 +33,7 @@ var MODIFICATIONS = {
     "0-4-3-3582": new Modification("Vanilla 0.4.3.3582", "vanilla-0.4.3.3582.json", false, [1024, 1024]),
 }
 
-var DEFAULT_MODIFICATION = "0.6.0.26518"
+var DEFAULT_MODIFICATION = "0.6.0.29665"
 
 function addOverrideOptions(version) {
     var tag = "local-" + version.replace(/\./g, "-")
@@ -44,6 +45,7 @@ function addOverrideOptions(version) {
 // Ideally we'd write this as a generalized function, but for now we can hard-
 // code these version upgrades.
 var modUpdates = {
+    "0-6-0-29665": "0.6.0.29665",
     // Old links to the "Latest" set open the newest version.
     "latest": DEFAULT_MODIFICATION,
 }
@@ -190,7 +192,7 @@ function renderPrecisions(settings) {
 
 // minimum assembler
 // Index into the assembler list (1 = Assembler I).
-var DEFAULT_MINIMUM = "2"
+var DEFAULT_MINIMUM = "1"
 
 var minimumAssembler = DEFAULT_MINIMUM
 
